@@ -4,35 +4,22 @@ open Util
 let parse input = List.map int_of_string input
 let top_k cmp lst v = List.tl (List.sort cmp (v :: lst))
 
-let part1 input =
+let general cmp len init input =
   let count = Hashtbl.create 0 in
   List.iter
     (fun el ->
       Hashtbl.replace count el
         (1 + match Hashtbl.find_opt count el with Some v -> v | None -> 0))
     input;
-  let top3 = top_k (fun (k1, v1) (k2, v2) -> v1 - v2) in
   Some
-    (Hashtbl.fold
-       (fun k v acc -> top3 acc (k, v))
-       count
-       [ (0, 0); (0, 0); (0, 0) ]
+    (Hashtbl.fold (fun k v acc -> top_k cmp acc (k, v)) count (List.init len init)
     |> List.fold_left (fun acc (e, _) -> acc * e) 1)
 
+let part1 input =
+  general (fun (_, v1) (_, v2) -> v1 - v2) 3 (fun _ -> (0, 0)) input
+
 let part2 input =
-  let count = Hashtbl.create 0 in
-  List.iter
-    (fun el ->
-      Hashtbl.replace count el
-        (1 + match Hashtbl.find_opt count el with Some v -> v | None -> 0))
-    input;
-  let top3 = top_k (fun (k1, v1) (k2, v2) -> v2 - v1) in
-  Some
-    (Hashtbl.fold
-       (fun k v acc -> top3 acc (k, v))
-       count
-       [ (0, max_int); (0, max_int); (0, max_int) ]
-    |> List.fold_left (fun acc (e, _) -> acc * e) 1)
+  general (fun (_, v1) (_, v2) -> v2 - v1) 3 (fun _ -> (0, max_int)) input
 
 let test_data =
   [
