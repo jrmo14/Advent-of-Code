@@ -9,17 +9,14 @@ let general cmp len init input =
   List.iter
     (fun el ->
       Hashtbl.replace count el
-        (1 + match Hashtbl.find_opt count el with Some v -> v | None -> 0))
+        (1 + Option.value ~default:0 (Hashtbl.find_opt count el)))
     input;
-  Some
-    (Hashtbl.fold (fun k v acc -> top_k cmp acc (k, v)) count (List.init len init)
-    |> List.fold_left (fun acc (e, _) -> acc * e) 1)
+  Hashtbl.fold (fun k v acc -> top_k cmp acc (k, v)) count (List.init len init)
+  |> List.fold_left (fun acc (e, _) -> acc * e) 1
+  |> Option.some
 
-let part1 input =
-  general (fun (_, v1) (_, v2) -> v1 - v2) 3 (fun _ -> (0, 0)) input
-
-let part2 input =
-  general (fun (_, v1) (_, v2) -> v2 - v1) 3 (fun _ -> (0, max_int)) input
+let part1 = general (fun (_, v1) (_, v2) -> v1 - v2) 3 (fun _ -> (1, min_int))
+let part2 = general (fun (_, v1) (_, v2) -> v2 - v1) 3 (fun _ -> (1, max_int))
 
 let test_data =
   [
