@@ -15,8 +15,9 @@ let general cmp len init input =
   |> List.fold_left (fun acc (e, _) -> acc * e) 1
   |> Option.some
 
-let part1 = general (fun (_, v1) (_, v2) -> v1 - v2) 3 (fun _ -> (1, min_int))
-let part2 = general (fun (_, v1) (_, v2) -> v2 - v1) 3 (fun _ -> (1, max_int))
+let count_cmp (_, v1) (_, v2) = v1 - v2
+let part1 = general count_cmp 3 (Fun.const (1, 0))
+let part2 = general (Fun.flip count_cmp) 3 (Fun.const (1, max_int))
 
 let test_data =
   [
