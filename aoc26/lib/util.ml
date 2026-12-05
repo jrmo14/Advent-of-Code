@@ -22,6 +22,14 @@ let build_counter lst =
     lst;
   counts
 
+let pow base exp =
+  let rec inner acc cnt =
+    if cnt <= 0 then acc else
+    inner (acc * base) (cnt - 1)
+    in
+    inner 1 exp
+
+
 let lst_sum = List.fold_left ( + ) 0
 let lst_prod = List.fold_left ( * ) 1
 let lst_all f = List.fold_left (fun acc e -> acc && f e) true
