@@ -24,21 +24,31 @@ let build_counter lst =
 
 let pow base exp =
   let rec inner acc cnt =
-    if cnt <= 0 then acc else
-    inner (acc * base) (cnt - 1)
-    in
-    inner 1 exp
-
+    if cnt <= 0 then acc else inner (acc * base) (cnt - 1)
+  in
+  inner 1 exp
 
 let lst_sum = List.fold_left ( + ) 0
 let lst_prod = List.fold_left ( * ) 1
+let lst_zip a b = Seq.zip (List.to_seq a) (List.to_seq b) |> List.of_seq
 let lst_all f = List.fold_left (fun acc e -> acc && f e) true
+
+let lst_min ?(key = Fun.id) lst =
+  let init = List.hd lst in
+  let itms = List.tl lst in
+  List.fold_left (fun acc e -> if key acc > key e then e else acc) init itms
+
+let lst_max ?(key = Fun.id) lst =
+  let init = List.hd lst in
+  let itms = List.tl lst in
+  List.fold_left (fun acc e -> if key acc < key e then e else acc) init itms
 
 let in_bounds (bound_rows, bound_cols) (pt_rows, pt_cols) =
   pt_rows >= 0 && pt_rows < bound_rows && pt_cols >= 0 && pt_cols < bound_cols
 
 let print_list fmt lst =
-  Printf.printf "[%s]\n" @@ String.concat ", " @@ List.map (fun e -> Printf.sprintf "%s" @@ fmt e) lst
+  Printf.printf "[%s]\n" @@ String.concat ", "
+  @@ List.map (fun e -> Printf.sprintf "%s" @@ fmt e) lst
 
 let string_of_pt (r, c) = Printf.sprintf "(%d,%d)" r c
 let array_2d_get array (row, col) = array.(row).(col)
