@@ -28,6 +28,12 @@ let pow base exp =
   in
   inner 1 exp
 
+let tuple_of_lst = function
+  | [ a; b ] -> (a, b)
+  | _ ->
+      raise
+        (Invalid_argument "Cannot make binary tuple from list with length != 2")
+
 let lst_sum = List.fold_left ( + ) 0
 let lst_prod = List.fold_left ( * ) 1
 let lst_zip a b = Seq.zip (List.to_seq a) (List.to_seq b) |> List.of_seq
@@ -53,5 +59,7 @@ let print_list fmt lst =
 let string_of_pt (r, c) = Printf.sprintf "(%d,%d)" r c
 let array_2d_get array (row, col) = array.(row).(col)
 let transpose_pt (row, col) = (col, row)
+let eq_pt (x1, y1) (x2, y2) = x1 == x2 && y1 == y2
 let add_pt (x1, y1) (x2, y2) = (x1 + x2, y1 + y2)
 let mult_pt (x1, y1) (x2, y2) = (x1 * x2, y1 * y2)
+let div_pt (x1, y1) d = (x1 / d, y1 / d)
