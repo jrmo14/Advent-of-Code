@@ -38,6 +38,7 @@ let lst_sum = List.fold_left ( + ) 0
 let lst_prod = List.fold_left ( * ) 1
 let lst_zip a b = Seq.zip (List.to_seq a) (List.to_seq b) |> List.of_seq
 let lst_all f = List.fold_left (fun acc e -> acc && f e) true
+let lst_any f = List.fold_left (fun acc e -> acc || f e) false
 
 let lst_min ?(key = Fun.id) lst =
   let init = List.hd lst in
@@ -63,3 +64,18 @@ let eq_pt (x1, y1) (x2, y2) = x1 == x2 && y1 == y2
 let add_pt (x1, y1) (x2, y2) = (x1 + x2, y1 + y2)
 let mult_pt (x1, y1) (x2, y2) = (x1 * x2, y1 * y2)
 let div_pt (x1, y1) d = (x1 / d, y1 / d)
+
+let group_by key lst =
+  let groups = Hashtbl.create 0 in
+  List.iter
+    (fun itm ->
+      let k = key itm in
+      Hashtbl.replace groups k
+        (itm :: (Hashtbl.find_opt groups k |> Option.value ~default:[])))
+    lst;
+  Hashtbl.to_seq_values groups |> List.of_seq
+
+let uniq_lst lst =
+  List.to_seq lst
+  |> Seq.map (fun i -> (i, ()))
+  |> Hashtbl.of_seq |> Hashtbl.to_seq_keys |> List.of_seq

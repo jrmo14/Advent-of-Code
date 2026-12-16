@@ -1,3 +1,5 @@
 */target/*
 */_build
 */res/
+*.svg
+*.dot
